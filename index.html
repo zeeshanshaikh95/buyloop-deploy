@@ -1,0 +1,1082 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>BuyLoop — Price Drop, Return &amp; Warranty Tracker</title>
+<meta name="description" content="BuyLoop tracks purchases, return deadlines, warranties, price drops, wishlists and gift cards. Free, private and saved in your browser." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f6f1; --surface:#ffffff; --surface2:#eef1ea; --ink:#12211a; --muted:#5c6b62;
+  --line:#dde3da; --green:#0b3d2e; --green2:#145c43; --lime:#bfe86a; --lime-ink:#243b12;
+  --amber:#8a5a00; --amber-bg:#fdf3dd; --red:#b3261e; --red-bg:#fdecea; --good:#177245; --good-bg:#e6f4ec;
+  --radius:14px; --shadow:0 1px 2px rgba(18,33,26,.06),0 8px 24px rgba(18,33,26,.06);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0e1512; --surface:#17211c; --surface2:#1e2a23; --ink:#eef4ef; --muted:#a7b8ad;
+  --line:#2a3a31; --green:#0f4a37; --green2:#17614a; --amber:#e0a63a; --amber-bg:#3a2f14; --red:#ff8a80; --red-bg:#3d1d1a; --good:#5fcf97; --good-bg:#143527;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25); }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Plus Jakarta Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.5}
+.mono{font-family:"DM Mono",ui-monospace,monospace}
+button,[role="button"],select,input,textarea{font:inherit}
+button{min-height:40px}
+a{color:var(--green2)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px 96px}
+h1,h2,h3{line-height:1.15;margin:0}
+h2{font-size:1.35rem;font-weight:800;letter-spacing:-.01em}
+h3{font-size:1.02rem;font-weight:700}
+.small{font-size:.85rem;color:var(--muted)}
+/* Nav */
+.topnav{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 88%, transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topnav-in{max-width:1120px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:1.15rem;letter-spacing:-.02em;display:flex;align-items:center;gap:8px;margin-right:auto}
+.brand .dot{width:26px;height:26px;border-radius:8px;background:var(--green);color:var(--lime);display:grid;place-items:center;font-size:.95rem}
+.free-pill{background:var(--lime);color:var(--lime-ink);font-size:.72rem;font-weight:800;padding:4px 9px;border-radius:999px;letter-spacing:.04em}
+.navbtns{display:flex;gap:6px;flex-wrap:wrap}
+.navbtn{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 14px;min-height:40px;font-weight:600;cursor:pointer}
+.navbtn[aria-current="page"]{background:var(--green);color:#fff;border-color:var(--green)}
+/* Hero dashboard */
+.hero{background:var(--green);color:#f2f7f2;border-radius:20px;padding:22px;margin-top:18px;box-shadow:var(--shadow)}
+.hero-top{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.avatar{width:52px;height:52px;border-radius:50%;background:var(--lime);color:var(--lime-ink);display:grid;place-items:center;font-weight:800;font-size:1.2rem;flex:none}
+.hero h1{font-size:1.6rem;font-weight:800;letter-spacing:-.02em}
+.hero .sub{color:#cfe3d6;font-size:.92rem}
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}
+.stat{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:var(--radius);padding:12px 14px}
+.stat .v{font-size:1.35rem;font-weight:800}
+.stat .l{font-size:.78rem;color:#cfe3d6}
+/* Layout */
+.page{display:none;margin-top:20px}
+.page.active{display:block}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
+.section-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:22px 0 10px;flex-wrap:wrap}
+.btn{border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:9px 14px;font-weight:700;cursor:pointer;min-height:40px}
+.btn.primary{background:var(--green);color:#fff;border-color:var(--green)}
+.btn.lime{background:var(--lime);color:var(--lime-ink);border-color:transparent}
+.btn.danger{color:var(--red);border-color:var(--line)}
+.btn.sm{min-height:36px;padding:6px 11px;font-size:.86rem}
+.btn:disabled{opacity:.5}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);min-height:44px}
+textarea{min-height:70px;resize:vertical}
+label.f{display:block;font-size:.83rem;font-weight:700;margin:0 0 5px}
+.field{margin-bottom:12px}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.chip{display:inline-block;font-size:.72rem;font-weight:700;padding:3px 8px;border-radius:999px;background:var(--surface2);color:var(--muted)}
+.chip.drop{background:var(--good-bg);color:var(--good)}
+.chip.warn{background:var(--amber-bg);color:var(--amber)}
+.chip.bad{background:var(--red-bg);color:var(--red)}
+.bar{height:8px;border-radius:99px;background:var(--surface2);overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--good);border-radius:99px}
+.bar>i.mid{background:#d99a16}.bar>i.low{background:var(--red)}
+.item{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);padding:16px;box-shadow:var(--shadow)}
+.item + .item{margin-top:12px}
+.item-head{display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.item-head .grow{flex:1;min-width:180px}
+.score{flex:none;text-align:center;background:var(--surface2);border-radius:12px;padding:8px 10px;min-width:74px}
+.score .n{font-size:1.25rem;font-weight:800}
+.score .t{font-size:.66rem;font-weight:700;letter-spacing:.06em;color:var(--muted)}
+.rowbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.empty{border:1.5px dashed var(--line);border-radius:var(--radius);padding:26px 18px;text-align:center;color:var(--muted);background:var(--surface)}
+.empty strong{color:var(--ink);display:block;font-size:1.05rem;margin-bottom:4px}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th{text-align:left;font-size:.75rem;letter-spacing:.05em;color:var(--muted);padding:8px 6px;border-bottom:1px solid var(--line)}
+td{padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.toggle:last-child{border-bottom:none}
+.pill-toggle{flex:none;width:52px;height:30px;border-radius:99px;border:1px solid var(--line);background:var(--surface2);position:relative;cursor:pointer;padding:0;min-height:30px}
+.pill-toggle::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:var(--surface);box-shadow:0 1px 3px rgba(0,0,0,.25);transition:left .15s}
+.pill-toggle[aria-pressed="true"]{background:var(--green)}
+.pill-toggle[aria-pressed="true"]::after{left:25px}
+.notice{background:var(--amber-bg);border-radius:10px;padding:10px 12px;font-size:.88rem}
+.notice.err{background:var(--red-bg);color:var(--red)}
+.notice.ok{background:var(--good-bg);color:var(--good)}
+.import-confirm{background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:12px;margin-top:12px}
+.import-confirm .rowbtns{margin-top:10px}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%) translateY(80px);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:999px;font-weight:700;font-size:.9rem;z-index:60;transition:transform .25s;max-width:92vw;text-align:center}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.spark{display:block;margin-top:6px}
+.receipt-row{display:flex;gap:10px;align-items:flex-start;margin-top:8px}
+.receipt-thumb{width:64px;height:64px;object-fit:cover;border-radius:8px;border:1px solid var(--line);background:var(--surface2);flex:none}
+.kpi-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.ana-bar{display:flex;align-items:center;gap:10px;margin:8px 0;font-size:.9rem}
+.ana-bar .nm{width:110px;flex:none;font-weight:600}
+.ana-bar .bar{flex:1}
+.ana-bar .amt{width:86px;flex:none;text-align:right}
+@media (max-width:760px){
+  .hero-stats{grid-template-columns:1fr 1fr}
+  .grid2,.grid3,.kpi-row{grid-template-columns:1fr}
+  .formgrid{grid-template-columns:1fr}
+  .hero h1{font-size:1.35rem}
+  .wrap{padding-bottom:80px}
+}
+@media (prefers-reduced-motion: reduce){ *{transition:none!important;scroll-behavior:auto!important} }
+</style>
+</head>
+<body>
+
+<header class="topnav">
+  <div class="topnav-in">
+    <div class="brand"><span class="dot">↺</span> BuyLoop <span class="free-pill">PREMIUM · FREE</span></div>
+    <nav class="navbtns" aria-label="Main">
+      <button class="navbtn" data-nav="home" aria-current="page">Home</button>
+      <button class="navbtn" data-nav="purchases">Purchases</button>
+      <button class="navbtn" data-nav="wishlist">Wishlist</button>
+      <button class="navbtn" data-nav="wallet">Wallet</button>
+      <button class="navbtn" data-nav="profile">Profile</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="notice err" id="storageBanner" role="status" style="display:none;margin-top:14px">
+    <strong id="storageBannerTitle">Storage warning</strong>
+    <span id="storageBannerText"></span>
+    <button class="btn sm" id="bannerWalletBtn" style="margin-left:8px">Open Wallet</button>
+  </div>
+
+  <!-- ============ HOME ============ -->
+  <section class="page active" id="page-home">
+    <div class="hero">
+      <div class="hero-top">
+        <div class="avatar" id="heroAvatar">G</div>
+        <div>
+          <h1 id="heroGreeting">Welcome to BuyLoop</h1>
+          <div class="sub" id="heroSub">Track price drops, return deadlines and warranties — all in one place.</div>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><div class="v mono" id="stSavings">$0</div><div class="l">You could get back</div></div>
+        <div class="stat"><div class="v mono" id="stItems">0</div><div class="l">Items tracked</div></div>
+        <div class="stat"><div class="v mono" id="stSpent">$0</div><div class="l">Total spent</div></div>
+        <div class="stat"><div class="v" id="stNext">—</div><div class="l">Next deadline</div></div>
+      </div>
+    </div>
+
+    <div class="section-head"><h2>Quick actions</h2></div>
+    <div class="grid3">
+      <div class="card"><h3>Add a purchase</h3><p class="small">Log something you bought and start tracking its price, return window and warranty.</p><button class="btn primary" data-goto="purchases" data-focus="fName">+ Add purchase</button></div>
+      <div class="card"><h3>Watch an item</h3><p class="small">Saving up for something? Add it to your wishlist with a target price.</p><button class="btn primary" data-goto="wishlist" data-focus="wName">+ Add to wishlist</button></div>
+      <div class="card"><h3>Add a gift card</h3><p class="small">Never let store credit expire unused again.</p><button class="btn primary" data-goto="wallet" data-focus="gName">+ Add gift card</button></div>
+    </div>
+
+    <div class="section-head"><h2>Action Center</h2><span class="small">Urgent claims and deadlines, sorted for you</span></div>
+    <div id="actionCenter"></div>
+
+    <div class="grid2" style="margin-top:14px">
+      <div class="card">
+        <h3>Savings goal</h3>
+        <p class="small" id="goalText">Set a yearly savings goal in your Profile.</p>
+        <div class="bar" style="margin:10px 0"><i id="goalBar" style="width:0%"></i></div>
+        <div class="small mono" id="goalNums"></div>
+      </div>
+      <div class="card">
+        <h3>Price-drop leaderboard</h3>
+        <div id="leaderboard"><p class="small">Log a new price on any purchase and your biggest drops will rank here.</p></div>
+      </div>
+    </div>
+
+    <div class="section-head"><h2>Upcoming sales</h2><button class="btn sm" data-goto="wishlist">See full sale calendar</button></div>
+    <div class="grid3" id="salesPreview"></div>
+  </section>
+
+  <!-- ============ PURCHASES ============ -->
+  <section class="page" id="page-purchases">
+    <div class="section-head"><h2>Your purchases</h2><span class="small" id="purchCount"></span></div>
+
+    <div class="card">
+      <h3 style="margin-bottom:12px">Add a purchase</h3>
+      <form id="addForm">
+        <div class="formgrid">
+          <div class="field"><label class="f" for="fName">Item name</label><input id="fName" required placeholder="e.g. Sony WH-1000XM5 headphones"></div>
+          <div class="field"><label class="f" for="fStore">Store</label><select id="fStore"></select></div>
+          <div class="field"><label class="f" for="fPrice">Price paid</label><input id="fPrice" type="number" min="0" step="0.01" required placeholder="349.00"></div>
+          <div class="field"><label class="f" for="fDate">Purchase date</label><input id="fDate" type="date" required></div>
+          <div class="field"><label class="f" for="fCat">Category</label><select id="fCat"><option>Electronics</option><option>Clothing</option><option>Home</option><option>Gift</option><option>Beauty</option><option>Sports</option><option>Other</option></select></div>
+          <div class="field"><label class="f" for="fWarranty">Warranty (months)</label><input id="fWarranty" type="number" min="0" step="1" value="12"></div>
+        </div>
+        <div class="field"><label class="f" for="fNotes">Notes (optional)</label><input id="fNotes" placeholder="Order number, size, who it's for…"></div>
+        <p class="small" id="storeHint"></p>
+        <button class="btn primary" type="submit">Track this purchase</button>
+      </form>
+    </div>
+
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 4px">
+      <input id="searchBox" type="search" placeholder="Search by item, store or category…" style="flex:1;min-width:200px" aria-label="Search purchases">
+      <select id="sortSel" aria-label="Sort purchases" style="width:auto;min-width:170px">
+        <option value="deadline">Sort: Return deadline</option>
+        <option value="score">Sort: Deal Score</option>
+        <option value="recent">Sort: Most recent</option>
+        <option value="price">Sort: Highest price</option>
+        <option value="drop">Sort: Biggest drop</option>
+      </select>
+    </div>
+    <div id="purchaseList"></div>
+
+    <div class="section-head"><h2>Spending analytics</h2></div>
+    <div class="card">
+      <h3 style="margin-bottom:6px">By category</h3><div id="anaCat"></div>
+      <h3 style="margin:16px 0 6px">By store</h3><div id="anaStore"></div>
+      <p class="small" id="anaNote"></p>
+    </div>
+
+    <div class="section-head"><h2>Store policy library</h2><span class="small">Return windows &amp; price-adjustment rules</span></div>
+    <div class="grid2" id="policyGrid"></div>
+  </section>
+
+  <!-- ============ WISHLIST ============ -->
+  <section class="page" id="page-wishlist">
+    <div class="section-head"><h2>Wishlist — buy later, buy smarter</h2></div>
+    <div class="card">
+      <h3 style="margin-bottom:12px">Watch an item</h3>
+      <form id="wishForm">
+        <div class="formgrid">
+          <div class="field"><label class="f" for="wName">Item name</label><input id="wName" required placeholder="e.g. Dyson V15 vacuum"></div>
+          <div class="field"><label class="f" for="wStore">Store</label><select id="wStore"></select></div>
+          <div class="field"><label class="f" for="wNow">Current price</label><input id="wNow" type="number" min="0" step="0.01" required placeholder="649.00"></div>
+          <div class="field"><label class="f" for="wTarget">Target price — alert me at or below</label><input id="wTarget" type="number" min="0" step="0.01" required placeholder="499.00"></div>
+        </div>
+        <button class="btn primary" type="submit">Watch this item</button>
+      </form>
+    </div>
+    <div id="wishList" style="margin-top:14px"></div>
+
+    <div class="section-head"><h2>Sale calendar</h2><span class="small">Big US &amp; EU sale events — plan big buys around them</span></div>
+    <div class="card" style="padding:4px 16px;overflow-x:auto"><table><thead><tr><th>Event</th><th>Date</th><th>Countdown</th><th>Tip</th></tr></thead><tbody id="salesTable"></tbody></table><p class="small" style="margin:8px 0 12px">Dates marked “approx.” are typical event dates — confirm with the retailer.</p></div>
+  </section>
+
+  <!-- ============ WALLET ============ -->
+  <section class="page" id="page-wallet">
+    <div class="section-head"><h2>Wallet — gift cards &amp; store credit</h2><span class="small mono" id="walletTotal"></span></div>
+    <div class="card">
+      <h3 style="margin-bottom:12px">Add a gift card</h3>
+      <form id="giftForm">
+        <div class="formgrid">
+          <div class="field"><label class="f" for="gName">Store / card name</label><input id="gName" required placeholder="e.g. Amazon gift card"></div>
+          <div class="field"><label class="f" for="gBal">Balance</label><input id="gBal" type="number" min="0" step="0.01" required placeholder="50.00"></div>
+          <div class="field"><label class="f" for="gExp">Expiry date (optional)</label><input id="gExp" type="date"></div>
+          <div class="field"><label class="f" for="gCode">Last 4 digits / note (optional)</label><input id="gCode" placeholder="•••• 4821"></div>
+        </div>
+        <button class="btn primary" type="submit">Add gift card</button>
+      </form>
+    </div>
+    <div id="giftList" style="margin-top:14px"></div>
+
+    <div class="section-head"><h2>Receipt vault &amp; backup</h2></div>
+    <div class="card">
+      <p class="small" style="margin-top:0">Attach a receipt photo to any purchase from its card — photos are compressed and saved with the item in this browser. Back up everything — purchases, wishlist, gift cards and profile — as one JSON file you can re-import on any device. Your savings report downloads as a printable file.</p>
+      <div class="rowbtns">
+        <button class="btn primary" id="btnReport">Download savings report</button>
+        <button class="btn" id="btnExport">Export backup (JSON)</button>
+        <label class="btn" for="importFile" style="display:inline-flex;align-items:center;cursor:pointer">Import backup</label>
+        <input id="importFile" type="file" accept="application/json" style="display:none">
+        <button class="btn danger" id="btnReset">Delete all data</button>
+      </div>
+      <div class="import-confirm" id="importConfirm" style="display:none">
+        <strong>Import this backup?</strong>
+        <div class="small" id="importSummary"></div>
+        <div class="rowbtns">
+          <button class="btn primary" id="btnImportConfirm">Replace my data</button>
+          <button class="btn" id="btnImportCancel">Cancel</button>
+        </div>
+      </div>
+      <p class="small">Your data is saved automatically in this browser. Export a backup before clearing browser data, using private browsing, or moving to another device. Nothing is uploaded anywhere.</p>
+    </div>
+
+    <div class="card" style="margin-top:14px">
+      <h3>Storage &amp; backup health</h3>
+      <div class="bar" style="margin:10px 0"><i id="storageBar" style="width:0%"></i></div>
+      <div class="small mono" id="storageText">Calculating…</div>
+      <p class="small" id="storageHint"></p>
+      <div class="rowbtns">
+        <button class="btn sm" id="btnBackupNow">Export backup now</button>
+        <button class="btn sm danger" id="btnClearReceipts">Remove all receipt photos</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROFILE ============ -->
+  <section class="page" id="page-profile">
+    <div class="section-head"><h2>Profile</h2></div>
+    <div class="grid2">
+      <div class="card">
+        <h3 style="margin-bottom:12px">Your details</h3>
+        <form id="profileForm">
+          <div class="field"><label class="f" for="pName">Display name</label><input id="pName" placeholder="e.g. Alex Morgan"></div>
+          <div class="field"><label class="f" for="pEmail">Email</label><input id="pEmail" type="email" placeholder="you@example.com"></div>
+          <div class="formgrid">
+            <div class="field"><label class="f" for="pRegion">Region</label><select id="pRegion"><option value="US">United States</option><option value="EU">Europe (EU)</option><option value="UK">United Kingdom</option></select></div>
+            <div class="field"><label class="f" for="pCurrency">Default currency</label><select id="pCurrency"><option value="USD">USD — $</option><option value="EUR">EUR — €</option><option value="GBP">GBP — £</option></select></div>
+            <div class="field"><label class="f" for="pBudget">Monthly budget</label><input id="pBudget" type="number" min="0" step="1" placeholder="800"></div>
+            <div class="field"><label class="f" for="pGoal">Yearly savings goal</label><input id="pGoal" type="number" min="0" step="1" placeholder="500"></div>
+            <div class="field"><label class="f" for="pAvatar">Avatar initial</label><input id="pAvatar" maxlength="2" placeholder="A"></div>
+            <div class="field"><label class="f" for="pDropPct">Price-drop alert threshold (%)</label><input id="pDropPct" type="number" min="1" max="90" value="10"></div>
+          </div>
+          <div class="field"><label class="f" for="pBio">Bio (optional)</label><textarea id="pBio" placeholder="A line about you — shown only on this device."></textarea></div>
+          <button class="btn primary" type="submit">Save profile</button>
+        </form>
+      </div>
+      <div>
+        <div class="card">
+          <h3>Budget tracker</h3>
+          <p class="small" id="budgetText">Set a monthly budget to track this month's spending.</p>
+          <div class="bar" style="margin:10px 0"><i id="budgetBar" style="width:0%"></i></div>
+          <div class="small mono" id="budgetNums"></div>
+        </div>
+        <div class="card" style="margin-top:14px">
+          <h3>Alerts</h3>
+          <div class="toggle"><div><strong>Return deadline alerts</strong><div class="small">Flag items at 7, 3 and 1 days left in the Action Center.</div></div><button class="pill-toggle" id="tgReturn" aria-pressed="true" aria-label="Toggle return deadline alerts"></button></div>
+          <div class="toggle"><div><strong>Price-drop alerts</strong><div class="small">Flag items that drop past your threshold.</div></div><button class="pill-toggle" id="tgPrice" aria-pressed="true" aria-label="Toggle price-drop alerts"></button></div>
+          <div class="toggle"><div><strong>Warranty alerts</strong><div class="small">Flag warranties ending within 30 days.</div></div><button class="pill-toggle" id="tgWarranty" aria-pressed="true" aria-label="Toggle warranty alerts"></button></div>
+          <div class="toggle"><div><strong>Gift mode</strong><div class="small">Hide prices on gift-tagged items in lists.</div></div><button class="pill-toggle" id="tgGift" aria-pressed="false" aria-label="Toggle gift mode"></button></div>
+        </div>
+        <div class="card" style="margin-top:14px">
+          <h3>Your plan</h3>
+          <p class="small">BuyLoop Premium — every feature unlocked, free forever. Unlimited items, Deal Score, target-price alerts, analytics, sale calendar and the full policy library are all included.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+"use strict";
+/* ---------- Data ---------- */
+var STORES = {
+  "Amazon":   { days: 30, adjust: "No price matching — return within 30 days and rebuy at the lower price.", claim: "Hi, I bought this item recently and the price has since dropped. Could you help me with a return and repurchase at the current price? Thank you!" },
+  "Walmart":  { days: 90, adjust: "90-day returns on most items; price adjustments within 7 days in store.", claim: "Hi, I purchased this item within the last 7 days and the price has dropped. Could you please adjust the price and refund the difference? Thank you!" },
+  "Target":   { days: 90, adjust: "90-day returns (14 days for electronics); price match within 14 days.", claim: "Hi, I bought this item within the last 14 days and it is now on sale for less. Could you please refund the difference under your price-match policy? Thank you!" },
+  "Best Buy": { days: 15, adjust: "15-day returns (60 for Plus members); price match during the return window.", claim: "Hi, this item is still within my return window and the price has dropped. Could you please refund the difference? Thank you!" },
+  "Costco":   { days: 90, adjust: "90 days on electronics; generous returns otherwise; price adjustment within 30 days.", claim: "Hi, I bought this item within the last 30 days and the price has dropped. Could you please adjust the price and refund the difference? Thank you!" },
+  "Apple":    { days: 14, adjust: "14-day returns; price adjustment within 14 days of purchase.", claim: "Hi, I purchased this item within the last 14 days and the price has since changed. Could you please refund the difference? Thank you!" },
+  "Nike":     { days: 60, adjust: "60-day returns, even worn; price adjustment within 14 days.", claim: "Hi, I bought this item recently and the price has dropped. Could you please help with a price adjustment? Thank you!" },
+  "IKEA":     { days: 365, adjust: "365-day returns (90 days opened); IKEA Family price protection 90 days.", claim: "Hi, I am an IKEA Family member and this item dropped in price within 90 days of purchase. Could you please refund the difference? Thank you!" },
+  "Zara":     { days: 30, adjust: "30-day returns; no price adjustments — return and rebuy during sales.", claim: "Hi, I would like to return this item within the 30-day window and repurchase it at the current sale price. Thank you!" },
+  "Other":    { days: 30, adjust: "Check the store's own policy — 30 days is a common default.", claim: "Hi, I bought this item recently and the price has since dropped. Could you please help with a price adjustment or a return and repurchase? Thank you!" }
+};
+var CATS = ["Electronics","Clothing","Home","Gift","Beauty","Sports","Other"];
+var SALE_RULES = [
+  { name:"Christmas Day sales end", type:"fixed", month:12, day:26, tip:"Last markdowns before Boxing Day — check wishlist items first." },
+  { name:"New Year Sale", type:"fixed", month:1, day:1, tip:"Fitness, storage and home gear see deep cuts." },
+  { name:"Valentine's Day Sale", type:"fixed", month:2, day:14, tip:"Jewellery, fragrance and flowers spike before, drop after." },
+  { name:"Spring Sale (Amazon / EU)", type:"fixed", month:3, day:24, approx:true, tip:"Home and garden deals; compare with your wishlist targets." },
+  { name:"Memorial Day Sale (US)", type:"last", month:5, weekday:1, tip:"Best mattress and appliance prices of the spring." },
+  { name:"Prime Day", type:"nth", month:7, weekday:2, n:2, approx:true, tip:"Set target prices now — not every 'deal' beats the normal price." },
+  { name:"Back to School", type:"nth", month:8, weekday:1, n:3, approx:true, tip:"Laptops and tablets; student discounts stack with sales." },
+  { name:"Labor Day Sale (US)", type:"nth", month:9, weekday:1, n:1, tip:"End-of-summer clearance on outdoor and clothing." },
+  { name:"Black Friday", type:"blackfriday", month:11, tip:"Biggest electronics day — buy only items already on your wishlist." },
+  { name:"Cyber Monday", type:"cybermonday", month:11, tip:"Online-only extras; check return windows stretch into January." }
+];
+
+var STORAGE_KEY = "buyloop-state-v1";
+function defaultState(){
+  return {
+    profile: { name:"", email:"", region:"US", currency:"USD", budget:0, goal:0, avatar:"", bio:"", dropPct:10 },
+    alerts: { returns:true, price:true, warranty:true, gift:false },
+    purchases: [], wishlist: [], gifts: [], seq: 1
+  };
+}
+function normalizeProfile(p){
+  p = (p && typeof p === "object") ? p : {};
+  var region = ["US","EU","UK"].indexOf(p.region) >= 0 ? p.region : "US";
+  var currency = ["USD","EUR","GBP"].indexOf(p.currency) >= 0 ? p.currency : "USD";
+  var dp = parseInt(p.dropPct, 10);
+  if(!isFinite(dp)) dp = 10;
+  dp = Math.max(0, Math.min(90, dp));
+  return {
+    name: String(p.name || "").slice(0, 80),
+    email: String(p.email || "").slice(0, 160),
+    region: region,
+    currency: currency,
+    budget: Math.max(0, num(p.budget, 0)),
+    goal: Math.max(0, num(p.goal, 0)),
+    avatar: String(p.avatar || "").slice(0, 2),
+    bio: String(p.bio || "").slice(0, 500),
+    dropPct: dp
+  };
+}
+function normalizeAlerts(a){
+  a = (a && typeof a === "object") ? a : {};
+  return {
+    returns: a.returns !== false,
+    price: a.price !== false,
+    warranty: a.warranty !== false,
+    gift: a.gift === true
+  };
+}
+function normalizePurchase(p){
+  p = (p && typeof p === "object") ? p : {};
+  var date = isISODate(p.date) ? p.date : todayISO();
+  var price = Math.max(0, num(p.price, 0));
+  var current = Math.max(0, num(p.current, price));
+  var history = Array.isArray(p.history) ? p.history.filter(function(h){
+    return h && isISODate(h.date) && isFinite(num(h.price, NaN));
+  }).map(function(h){ return { date: h.date, price: Math.max(0, num(h.price, 0)) }; }) : [];
+  if(!history.length) history = [{ date: date, price: price }];
+  var store = STORES[p.store] ? p.store : "Other";
+  var cat = CATS.indexOf(p.cat) >= 0 ? p.cat : "Other";
+  var warranty = parseInt(p.warranty, 10);
+  if(!isFinite(warranty)) warranty = 0;
+  warranty = Math.max(0, Math.min(120, warranty));
+  return {
+    id: 0,
+    name: String(p.name || "Untitled item").slice(0, 120),
+    store: store,
+    price: price,
+    current: current,
+    date: date,
+    cat: cat,
+    warranty: warranty,
+    notes: String(p.notes || "").slice(0, 300),
+    pinned: p.pinned === true,
+    returned: p.returned === true,
+    snoozeUntil: isISODate(p.snoozeUntil) ? p.snoozeUntil : "",
+    receipt: typeof p.receipt === "string" ? p.receipt : "",
+    receiptName: typeof p.receiptName === "string" ? p.receiptName.slice(0, 160) : "",
+    history: history
+  };
+}
+function normalizeWishlist(w){
+  w = (w && typeof w === "object") ? w : {};
+  return {
+    id: 0,
+    name: String(w.name || "Untitled item").slice(0, 120),
+    store: STORES[w.store] ? w.store : "Other",
+    now: Math.max(0, num(w.now, 0)),
+    target: Math.max(0, num(w.target, 0))
+  };
+}
+function normalizeGift(g){
+  g = (g && typeof g === "object") ? g : {};
+  return {
+    id: 0,
+    name: String(g.name || "Gift card").slice(0, 120),
+    balance: Math.max(0, num(g.balance, 0)),
+    exp: isISODate(g.exp) ? g.exp : "",
+    code: String(g.code || "").slice(0, 80)
+  };
+}
+function normalizeState(d){
+  if(!d || typeof d !== "object" || Array.isArray(d)) return null;
+  var hasAny = ["profile","alerts","purchases","wishlist","gifts"].some(function(k){ return k in d; });
+  if(!hasAny) return null;
+  var s = defaultState();
+  s.profile = normalizeProfile(d.profile);
+  s.alerts = normalizeAlerts(d.alerts);
+  var used = {};
+  var nextId = 1;
+  function takeId(raw){
+    var id = parseInt(raw, 10);
+    if(!isFinite(id) || id < 1 || used[id]){
+      while(used[nextId]) nextId++;
+      id = nextId;
+    }
+    used[id] = true;
+    if(id >= nextId) nextId = id + 1;
+    return id;
+  }
+  s.purchases = (Array.isArray(d.purchases) ? d.purchases : []).slice(0, 2000).map(function(p){
+    var np = normalizePurchase(p); np.id = takeId(p && p.id); return np;
+  });
+  s.wishlist = (Array.isArray(d.wishlist) ? d.wishlist : []).slice(0, 2000).map(function(w){
+    var nw = normalizeWishlist(w); nw.id = takeId(w && w.id); return nw;
+  });
+  s.gifts = (Array.isArray(d.gifts) ? d.gifts : []).slice(0, 2000).map(function(g){
+    var ng = normalizeGift(g); ng.id = takeId(g && g.id); return ng;
+  });
+  s.seq = nextId;
+  return s;
+}
+function loadState(){
+  try{
+    var raw = localStorage.getItem(STORAGE_KEY);
+    return raw ? normalizeState(JSON.parse(raw)) : null;
+  }catch(e){ return null; }
+}
+var storageAvailable = (function(){
+  try{ var k = "buyloop-storage-test"; localStorage.setItem(k, "1"); localStorage.removeItem(k); return true; }
+  catch(e){ return false; }
+})();
+var state = loadState() || defaultState();
+var saveWarned = !storageAvailable;
+var storageError = !storageAvailable;
+var lastBytes = 0;
+var LAST_BACKUP_KEY = "buyloop-last-backup";
+function save(){
+  try{
+    var s = JSON.stringify(state);
+    lastBytes = (typeof Blob !== "undefined") ? new Blob([s]).size : s.length;
+    localStorage.setItem(STORAGE_KEY, s);
+    storageError = false;
+    saveWarned = false;
+  }catch(e){
+    storageError = true;
+    if(!saveWarned){ saveWarned = true; toast("Could not save locally — export a backup instead"); }
+  }
+}
+function fmtBytes(n){
+  n = Math.max(0, n || 0);
+  if(n >= 1048576) return (n/1048576).toFixed(1) + " MB";
+  if(n >= 1024) return Math.round(n/1024) + " KB";
+  return n + " B";
+}
+function lastBackupAt(){
+  try{ return localStorage.getItem(LAST_BACKUP_KEY) || ""; }catch(e){ return ""; }
+}
+function markBackup(){
+  try{ localStorage.setItem(LAST_BACKUP_KEY, new Date().toISOString()); }catch(e){}
+}
+function receiptStats(){
+  var count = 0, bytes = 0;
+  state.purchases.forEach(function(p){
+    if(p.receipt && /^data:image\//.test(p.receipt)){ count++; bytes += p.receipt.length; }
+  });
+  return { count: count, bytes: bytes };
+}
+function receiptFits(extra){
+  return (lastBytes || 0) + Math.max(0, extra || 0) < 4.5 * 1024 * 1024;
+}
+function renderStorage(){
+  if(!$("storageText")) return;
+  var quota = 5 * 1024 * 1024;
+  var bytes = lastBytes || 0;
+  var pct = Math.min(100, bytes / quota * 100);
+  var rs = receiptStats();
+  $("storageBar").style.width = pct.toFixed(1) + "%";
+  $("storageBar").className = pct >= 90 ? "low" : (pct >= 70 ? "mid" : "");
+  $("storageText").textContent = fmtBytes(bytes) + " of ~5 MB used (" + pct.toFixed(pct < 10 ? 1 : 0) + "%)" +
+    (rs.count ? " · " + rs.count + " receipt photo" + (rs.count === 1 ? "" : "s") + " (" + fmtBytes(rs.bytes) + ")" : " · no receipt photos");
+  var lb = lastBackupAt();
+  var lbText;
+  if(lb){
+    var d = new Date(lb);
+    if(isNaN(d)) lbText = "Last backup: unknown";
+    else {
+      lbText = "Last backup " + d.toLocaleString("en-US",{month:"short",day:"numeric",year:"numeric",hour:"numeric",minute:"2-digit"});
+      var ago = Math.floor((Date.now() - d.getTime()) / 86400000);
+      if(ago >= 30) lbText += " (" + ago + " days ago — export a fresh one)";
+    }
+  } else lbText = "No backup yet";
+  var hasData = state.purchases.length || state.wishlist.length || state.gifts.length || state.profile.name;
+  var hint = (!storageAvailable || storageError)
+    ? "Saving is unavailable or failed in this browser. Export a backup now — recent changes may be lost when you close the tab."
+    : (pct >= 90
+      ? "Storage is almost full. Export a backup and remove some receipt photos."
+      : (pct >= 70 ? "Storage is filling up. Consider exporting a backup and removing old receipts." : "Saved locally in this browser only. " + (hasData ? lbText + "." : "Nothing saved yet.")));
+  $("storageHint").textContent = hint;
+}
+function updateStorageBanner(){
+  var el = $("storageBanner"); if(!el) return;
+  var show = !storageAvailable || storageError;
+  el.style.display = show ? "block" : "none";
+  if(!show) return;
+  $("storageBannerTitle").textContent = !storageAvailable ? "Can't save in this browser." : "Storage full — recent changes may not be saved.";
+  $("storageBannerText").textContent = " Export a backup from Wallet before closing.";
+}
+
+/* ---------- Helpers ---------- */
+function $(id){ return document.getElementById(id); }
+function num(v, fallback){ var n = parseFloat(v); return isFinite(n) ? n : fallback; }
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function isISODate(v){
+  var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(v||""));
+  if(!m) return false;
+  var y = +m[1], mo = +m[2], da = +m[3];
+  var d = new Date(y, mo-1, da);
+  return d.getFullYear()===y && d.getMonth()===mo-1 && d.getDate()===da;
+}
+function isoOf(d){ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+function money(n){ n = num(n, 0); try{ return new Intl.NumberFormat("en-US",{style:"currency",currency:state.profile.currency,maximumFractionDigits: n%1?2:0}).format(n); }catch(e){ return "$"+n; } }
+function todayISO(){ return isoOf(new Date()); }
+function daysBetween(a,b){ return Math.round((new Date(b+"T12:00:00") - new Date(a+"T12:00:00"))/86400000); }
+function addDays(iso,n){ var d=new Date(iso+"T12:00:00"); d.setDate(d.getDate()+n); return isoOf(d); }
+function addMonthsClamped(iso, months){
+  var d = new Date(iso+"T12:00:00");
+  var day = d.getDate();
+  var target = new Date(d.getFullYear(), d.getMonth()+months, 1, 12, 0, 0);
+  var lastDay = new Date(target.getFullYear(), target.getMonth()+1, 0, 12, 0, 0).getDate();
+  target.setDate(Math.min(day, lastDay));
+  return isoOf(target);
+}
+function fmtDate(iso){ if(!iso) return "—"; return new Date(iso+"T12:00:00").toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"}); }
+function toast(msg){ var t=$("toast"); t.textContent=msg; t.classList.add("show"); setTimeout(function(){ t.classList.remove("show"); },2600); }
+function retDeadline(p){ return addDays(p.date, STORES[p.store] ? STORES[p.store].days : 30); }
+function daysLeft(p){ return daysBetween(todayISO(), retDeadline(p)); }
+function dropOf(p){ return Math.max(0, num(p.price,0) - num(p.current,0)); }
+function dropPctOf(p){ return p.price>0 ? dropOf(p)/p.price*100 : 0; }
+function warrantyEnd(p){ if(!p.warranty) return null; return addMonthsClamped(p.date, +p.warranty); }
+function isGiftHidden(p){ return !!(state.alerts.gift && p.cat === "Gift"); }
+function isSnoozed(p){ return !!p.snoozeUntil && daysBetween(todayISO(), p.snoozeUntil) > 0; }
+function dealScore(p){
+  var s = 30 + Math.min(50, dropPctOf(p)*2.5);
+  var dl = daysLeft(p);
+  if(!p.returned && dl>=0 && dl<=7) s += 12; else if(!p.returned && dl<0) s -= 15;
+  var we = warrantyEnd(p); if(we && daysBetween(todayISO(),we) > 180) s += 8;
+  return Math.max(0, Math.min(100, Math.round(s)));
+}
+function sparkSVG(hist){
+  if(!hist || hist.length<2) return "";
+  var vals = hist.map(function(h){ return h.price; });
+  var min = Math.min.apply(null,vals), max = Math.max.apply(null,vals), range = (max-min)||1;
+  var pts = hist.map(function(h,i){ var x = 6 + i*(108/(hist.length-1)); var y = 30 - ((h.price-min)/range)*24; return x.toFixed(1)+","+y.toFixed(1); }).join(" ");
+  return '<svg class="spark" width="120" height="36" viewBox="0 0 120 36" aria-hidden="true"><polyline points="'+pts+'" fill="none" stroke="#177245" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/></svg>';
+}
+function readReceipt(file, cb){
+  if(!file){ cb(null, ""); return; }
+  if(!/^image\//.test(file.type)){ cb(null, file.name); return; }
+  var reader = new FileReader();
+  reader.onerror = function(){ cb(null, file.name); };
+  reader.onload = function(){
+    var img = new Image();
+    img.onerror = function(){ cb(null, file.name); };
+    img.onload = function(){
+      try{
+        var max = 720;
+        var scale = Math.min(1, max / Math.max(img.width, img.height));
+        var cw = Math.max(1, Math.round(img.width * scale));
+        var ch = Math.max(1, Math.round(img.height * scale));
+        var c = document.createElement("canvas"); c.width = cw; c.height = ch;
+        var ctx = c.getContext("2d");
+        ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, cw, ch);
+        ctx.drawImage(img, 0, 0, cw, ch);
+        cb(c.toDataURL("image/jpeg", 0.6), file.name);
+      }catch(e){ cb(null, file.name); }
+    };
+    img.src = reader.result;
+  };
+  reader.readAsDataURL(file);
+}
+function nthWeekdayOfMonth(year, month, weekday, n){
+  var d = new Date(year, month-1, 1, 12);
+  d.setDate(1 + ((weekday - d.getDay() + 7) % 7) + (n-1)*7);
+  return d;
+}
+function lastWeekdayOfMonth(year, month, weekday){
+  var d = new Date(year, month, 0, 12);
+  d.setDate(d.getDate() - ((d.getDay() - weekday + 7) % 7));
+  return d;
+}
+function nextSaleDate(rule, fromISO){
+  var from = fromISO || todayISO();
+  var startYear = new Date(from+"T12:00:00").getFullYear();
+  for(var y=startYear; y<=startYear+2; y++){
+    var d;
+    if(rule.type==="fixed") d = new Date(y, rule.month-1, rule.day, 12);
+    else if(rule.type==="nth") d = nthWeekdayOfMonth(y, rule.month, rule.weekday, rule.n);
+    else if(rule.type==="last") d = lastWeekdayOfMonth(y, rule.month, rule.weekday);
+    else if(rule.type==="blackfriday"){ d = nthWeekdayOfMonth(y, 11, 4, 4); d.setDate(d.getDate()+1); }
+    else if(rule.type==="cybermonday"){ d = nthWeekdayOfMonth(y, 11, 4, 4); d.setDate(d.getDate()+4); }
+    else return "";
+    if(isoOf(d) >= from) return isoOf(d);
+  }
+  return "";
+}
+function buildSales(){
+  var from = todayISO();
+  return SALE_RULES.map(function(r){
+    return { name:r.name, date:nextSaleDate(r, from), tip:r.tip, approx:r.approx===true };
+  }).filter(function(s){ return s.date; }).sort(function(a,b){ return a.date < b.date ? -1 : 1; });
+}
+var SALES = buildSales();
+
+/* ---------- Navigation ---------- */
+function goPage(name){
+  document.querySelectorAll(".page").forEach(function(p){ p.classList.remove("active"); });
+  $("page-"+name).classList.add("active");
+  document.querySelectorAll("[data-nav]").forEach(function(b){ if(b.dataset.nav===name) b.setAttribute("aria-current","page"); else b.removeAttribute("aria-current"); });
+  window.scrollTo({top:0});
+  render();
+}
+document.querySelectorAll("[data-nav]").forEach(function(b){ b.addEventListener("click", function(){ goPage(b.dataset.nav); }); });
+document.querySelectorAll("[data-goto]").forEach(function(b){ b.addEventListener("click", function(){ goPage(b.dataset.goto); var f=$(b.dataset.focus); if(f) setTimeout(function(){ f.focus(); },60); }); });
+
+/* ---------- Rendering ---------- */
+function render(){
+  var ps = state.purchases;
+  var visible = ps.filter(function(p){ return !isGiftHidden(p); });
+  var active = visible.filter(function(p){ return !p.returned; });
+  var potential = active.reduce(function(s,p){ return s+dropOf(p); },0);
+  var spent = visible.reduce(function(s,p){ return s+p.price; },0);
+  var upcoming = ps.filter(function(p){ return !p.returned; }).map(function(p){ return {p:p, dl:daysLeft(p)}; }).filter(function(x){ return x.dl>=0; }).sort(function(a,b){ return a.dl-b.dl; });
+  $("stSavings").textContent = money(potential);
+  $("stSavings").title = state.alerts.gift ? "Gift items are hidden while Gift Mode is on" : "";
+  $("stItems").textContent = ps.length;
+  $("stSpent").textContent = money(spent);
+  $("stSpent").title = state.alerts.gift ? "Gift items are hidden while Gift Mode is on" : "";
+  $("stNext").textContent = upcoming.length ? upcoming[0].p.name.slice(0,14) + " · " + upcoming[0].dl + "d" : "—";
+  $("heroGreeting").textContent = state.profile.name ? ("Hi, " + state.profile.name.split(" ")[0] + " 👋") : "Welcome to BuyLoop";
+  $("heroAvatar").textContent = (state.profile.avatar || state.profile.name || "B").charAt(0).toUpperCase();
+  $("heroSub").textContent = potential>0 ? ("You have " + money(potential) + " in price drops waiting to be claimed.") : "Track price drops, return deadlines and warranties — all in one place.";
+  renderGoal(spent, potential); renderActions(upcoming); renderLeaderboard(); renderSalesPreview();
+  renderPurchases(); renderAnalytics(visible); renderWishlist(); renderSales(); renderGifts(); renderBudget(visible); renderPolicies();
+  save(); renderStorage(); updateStorageBanner();
+}
+function renderGoal(spent, potential){
+  var g = state.profile.goal||0;
+  if(!g){ $("goalText").textContent = "Set a yearly savings goal in your Profile."; $("goalBar").style.width="0%"; $("goalNums").textContent=""; return; }
+  var pct = Math.min(100, potential/g*100);
+  $("goalText").textContent = "Your goal: save " + money(g) + " this year from price drops and smart returns.";
+  $("goalBar").style.width = pct + "%";
+  $("goalNums").textContent = money(potential) + " potential so far · " + Math.round(pct) + "% of goal";
+}
+function renderActions(upcoming){
+  var box = $("actionCenter"); var items = [];
+  if(state.alerts.returns) upcoming.filter(function(x){ return x.dl<=7 && !isSnoozed(x.p); }).forEach(function(x){ items.push({t:"Return window closing", d: esc(x.p.name) + " at " + esc(x.p.store) + " — " + x.dl + " day" + (x.dl===1?"":"s") + " left (deadline " + fmtDate(retDeadline(x.p)) + ").", c:"bad"}); });
+  if(state.alerts.price) state.purchases.filter(function(p){ return !p.returned && !isGiftHidden(p) && dropOf(p) > 0 && dropPctOf(p) >= state.profile.dropPct; }).forEach(function(p){ items.push({t:"Price drop to claim", d: esc(p.name) + " dropped " + money(dropOf(p)) + " (" + dropPctOf(p).toFixed(0) + "%). Copy the claim message from its card.", c:"drop"}); });
+  if(state.alerts.warranty) state.purchases.forEach(function(p){ var we=warrantyEnd(p); if(we){ var wd=daysBetween(todayISO(),we); if(wd>=0 && wd<=30) items.push({t:"Warranty ending soon", d: esc(p.name) + " — warranty ends " + fmtDate(we) + ". Book any repair now.", c:"warn"}); } });
+  state.gifts.forEach(function(g){ if(g.exp){ var gd=daysBetween(todayISO(),g.exp); if(gd>=0 && gd<=14) items.push({t:"Gift card expiring", d: esc(g.name) + " — " + money(g.balance) + " left, expires " + fmtDate(g.exp) + ".", c:"warn"}); } });
+  if(!items.length){ box.innerHTML = '<div class="empty"><strong>All clear</strong>No urgent deadlines right now. Add a purchase and BuyLoop will watch its return window, price and warranty for you.</div>'; return; }
+  box.innerHTML = items.map(function(i){ return '<div class="item" style="margin-bottom:10px"><span class="chip '+i.c+'">'+esc(i.t)+'</span><p style="margin:8px 0 0">'+i.d+'</p></div>'; }).join("");
+}
+function renderLeaderboard(){
+  var ranked = state.purchases.filter(function(p){ return !isGiftHidden(p) && dropOf(p)>0; }).sort(function(a,b){ return dropOf(b)-dropOf(a); }).slice(0,5);
+  $("leaderboard").innerHTML = ranked.length ? ranked.map(function(p,i){ return '<div style="display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)"><span><strong>#'+(i+1)+'</strong> '+esc(p.name)+'</span><span class="mono" style="color:var(--good);font-weight:700">−'+money(dropOf(p))+'</span></div>'; }).join("") : '<p class="small">Log a new price on any purchase and your biggest drops will rank here.</p>';
+}
+function saleCountdown(d){ var n = daysBetween(todayISO(), d); if(n<0) return "Passed"; if(n===0) return "Today"; return n + " days to go"; }
+function renderSalesPreview(){
+  var next = SALES.filter(function(s){ return daysBetween(todayISO(), s.date) >= -2; }).slice(0,3);
+  $("salesPreview").innerHTML = next.map(function(s){ return '<div class="card"><h3>'+esc(s.name)+'</h3><p class="small">'+fmtDate(s.date)+' · '+saleCountdown(s.date)+(s.approx?' · approx.':'')+'</p><p class="small">'+esc(s.tip)+'</p></div>'; }).join("");
+}
+function renderSales(){
+  $("salesTable").innerHTML = SALES.map(function(s){ return '<tr><td><strong>'+esc(s.name)+'</strong></td><td>'+fmtDate(s.date)+(s.approx?' <span class="small">(approx.)</span>':'')+'</td><td class="mono">'+saleCountdown(s.date)+'</td><td class="small">'+esc(s.tip)+'</td></tr>'; }).join("");
+}
+function renderPolicies(){
+  $("policyGrid").innerHTML = Object.keys(STORES).map(function(k){ var s=STORES[k]; return '<div class="card"><h3>'+esc(k)+'</h3><p class="small" style="margin:6px 0 0"><strong>'+s.days+'-day</strong> return window. '+esc(s.adjust)+'</p></div>'; }).join("");
+}
+
+function purchaseCard(p){
+  var dl = daysLeft(p), drop = dropOf(p), pct = dropPctOf(p);
+  var total = Math.max(1, (STORES[p.store]||{days:30}).days);
+  var elapsed = Math.max(0, Math.min(total, total - dl));
+  var barPct = Math.round(elapsed/total*100);
+  var barCls = dl<=1 ? "low" : (dl<=7 ? "mid" : "");
+  var statusChip = p.returned ? '<span class="chip">Returned</span>' : (dl<0 ? '<span class="chip bad">Return window closed</span>' : (dl<=3 ? '<span class="chip bad">'+dl+' days left to return</span>' : (dl<=7 ? '<span class="chip warn">'+dl+' days left to return</span>' : '<span class="chip">'+dl+' days left to return</span>')));
+  var we = warrantyEnd(p);
+  var hidePrice = isGiftHidden(p);
+  var snoozed = isSnoozed(p);
+  var histRows = p.history.slice().reverse().map(function(h){ return '<div class="small mono">'+fmtDate(h.date)+' — '+money(h.price)+'</div>'; }).join("");
+  var best = Math.min.apply(null, p.history.map(function(h){ return h.price; }).concat([p.current]));
+  var warrantyChip = we ? (daysBetween(todayISO(), we) < 0 ? '<span class="chip">Warranty ended '+fmtDate(we)+'</span>' : '<span class="chip">Warranty till '+fmtDate(we)+'</span>') : '';
+  var receiptHtml = "";
+  if(p.receipt){
+    if(/^data:image\//.test(p.receipt)){
+      receiptHtml = '<div class="receipt-row"><img class="receipt-thumb" src="'+esc(p.receipt)+'" alt="Receipt for '+esc(p.name)+'"><div class="small">🧾 Receipt'+(p.receiptName?' · '+esc(p.receiptName):'')+'<br><button class="btn sm" data-act="rmreceipt" data-id="'+p.id+'" style="margin-top:6px">Remove receipt</button></div></div>';
+    } else {
+      receiptHtml = '<div class="small" style="margin-top:6px">🧾 Receipt attached: '+esc(p.receipt)+' <button class="btn sm" data-act="rmreceipt" data-id="'+p.id+'">Remove</button></div>';
+    }
+  }
+  return '<article class="item">'
+    + '<div class="item-head"><div class="grow"><h3>'+(p.pinned?'📌 ':'')+esc(p.name)+'</h3>'
+    + '<div class="small">'+esc(p.store)+' · Bought '+fmtDate(p.date)+' · '+esc(p.cat)+(p.notes?' · '+esc(p.notes):'')+'</div>'
+    + '<div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap">'+statusChip
+    + (!hidePrice && drop>0 ? '<span class="chip drop">Price dropped '+money(drop)+' ('+pct.toFixed(0)+'%)</span>' : '')
+    + warrantyChip
+    + (snoozed ? '<span class="chip warn">Alerts snoozed until '+fmtDate(p.snoozeUntil)+'</span>' : '')
+    + '</div></div>'
+    + '<div class="score"><div class="n">'+dealScore(p)+'</div><div class="t">DEAL SCORE</div></div></div>'
+    + (hidePrice ? '<p class="small" style="margin-top:10px">Price hidden — Gift Mode is on.</p>' : '<p style="margin:10px 0 0">Paid <strong class="mono">'+money(p.price)+'</strong> · Now <strong class="mono">'+money(p.current)+'</strong> · Best ever <strong class="mono">'+money(best)+'</strong></p>')
+    + (!p.returned ? '<div class="bar" style="margin-top:10px"><i class="'+barCls+'" style="width:'+barPct+'%"></i></div><div class="small">Return by <strong>'+fmtDate(retDeadline(p))+'</strong> at '+esc(p.store)+'</div>' : '')
+    + (drop>0 && !p.returned ? '<div class="notice" style="margin-top:10px">'+(hidePrice ? '<strong>Return &amp; rebuy:</strong> this gift has dropped in price — check the store policy for possible savings. ' : '<strong>Return &amp; rebuy math:</strong> return it and buy again at '+money(p.current)+' to save <strong>'+money(drop)+'</strong>. ') + esc((STORES[p.store]||{}).adjust||"") + '</div>' : '')
+    + (hidePrice ? '<p class="small" style="margin-top:8px">Price history hidden — Gift Mode is on.</p>' : (sparkSVG(p.history) + (p.history.length ? '<div style="margin-top:4px"><div class="small" style="font-weight:700">Price history</div>'+histRows+'</div>' : '')))
+    + receiptHtml
+    + '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:flex-end">'
+    +   '<div style="flex:1;min-width:150px"><label class="f" for="lp-'+p.id+'">Log today\'s price</label><input id="lp-'+p.id+'" type="number" min="0" step="0.01" placeholder="'+(hidePrice ? "Enter price" : p.current.toFixed(2))+'"></div>'
+    +   '<button class="btn sm" data-act="logprice" data-id="'+p.id+'">Log price</button>'
+    +   '<button class="btn sm" data-act="claim" data-id="'+p.id+'">Copy claim message</button></div>'
+    + '<div class="rowbtns">'
+    +   (p.returned ? '<button class="btn sm" data-act="unreturn" data-id="'+p.id+'">Undo returned</button>' : '<button class="btn sm" data-act="return" data-id="'+p.id+'">Mark returned</button><button class="btn sm" data-act="snooze3" data-id="'+p.id+'" title="Hide return alerts for 3 days (the store deadline does not change)">Snooze +3d</button><button class="btn sm" data-act="snooze7" data-id="'+p.id+'" title="Hide return alerts for 7 days (the store deadline does not change)">Snooze +7d</button>'+(snoozed ? '<button class="btn sm" data-act="unsnooze" data-id="'+p.id+'">Unsnooze</button>' : ''))
+    +   '<button class="btn sm" data-act="pin" data-id="'+p.id+'">'+(p.pinned?'Unpin':'Pin')+'</button>'
+    +   '<label class="btn sm" style="display:inline-flex;align-items:center;cursor:pointer">Attach receipt<input type="file" accept="image/*" data-receipt="'+p.id+'" style="display:none"></label>'
+    +   '<span data-confirm="'+p.id+'"><button class="btn sm danger" data-act="delask" data-id="'+p.id+'">Delete</button></span>'
+    + '</div></article>';
+}
+function renderPurchases(){
+  var q = ($("searchBox").value||"").toLowerCase();
+  var sort = $("sortSel").value;
+  var list = state.purchases.filter(function(p){ return !q || (p.name+" "+p.store+" "+p.cat).toLowerCase().indexOf(q)>=0; });
+  list.sort(function(a,b){
+    if(a.pinned!==b.pinned) return a.pinned?-1:1;
+    if(sort==="score") return dealScore(b)-dealScore(a);
+    if(sort==="price") return b.price-a.price;
+    if(sort==="drop") return dropOf(b)-dropOf(a);
+    if(sort==="recent") return b.date<a.date?-1:1;
+    return daysLeft(a)-daysLeft(b);
+  });
+  $("purchCount").textContent = state.purchases.length ? state.purchases.length + " tracked · " + state.purchases.filter(function(p){return !p.returned;}).length + " active" : "";
+  $("purchaseList").innerHTML = list.length ? list.map(purchaseCard).join("") : '<div class="empty" style="margin-top:14px"><strong>No purchases yet</strong>Add your first purchase above — BuyLoop will track its price, return deadline and warranty.</div>';
+  document.querySelectorAll("[data-receipt]").forEach(function(inp){ inp.addEventListener("change", function(){
+    var file = inp.files && inp.files[0]; if(!file) return;
+    var id = +inp.dataset.receipt; var p = findP(id); if(!p) return;
+    if(file.size > 15*1024*1024){ toast("That image is too large — try one under 15 MB"); inp.value=""; return; }
+    toast("Adding receipt…");
+    readReceipt(file, function(dataUrl, name){
+      var target = findP(id); if(!target) return;
+      if(dataUrl && !receiptFits(dataUrl.length)){ toast("Storage is nearly full — export a backup and remove some receipts first"); return; }
+      if(dataUrl){ target.receipt = dataUrl; target.receiptName = name || "receipt"; toast("Receipt attached to " + target.name); }
+      else { target.receipt = name || "receipt"; target.receiptName = name || "receipt"; toast("Saved the file name only — image could not be read"); }
+      render();
+    });
+  }); });
+}
+function renderAnalytics(ps){
+  ps = ps || state.purchases;
+  function bars(map){
+    var keys = Object.keys(map); if(!keys.length) return '<p class="small">Nothing yet.</p>';
+    var max = Math.max(1, Math.max.apply(null, keys.map(function(k){ return map[k]; })));
+    return keys.sort(function(a,b){ return map[b]-map[a]; }).map(function(k){ return '<div class="ana-bar"><span class="nm">'+esc(k)+'</span><span class="bar"><i style="width:'+Math.round(map[k]/max*100)+'%"></i></span><span class="amt mono">'+money(map[k])+'</span></div>'; }).join("");
+  }
+  var byCat={}, byStore={};
+  ps.forEach(function(p){ byCat[p.cat]=(byCat[p.cat]||0)+p.price; byStore[p.store]=(byStore[p.store]||0)+p.price; });
+  $("anaCat").innerHTML = bars(byCat); $("anaStore").innerHTML = bars(byStore);
+  var saved = ps.reduce(function(s,p){ return s+dropOf(p); },0);
+  $("anaNote").textContent = ps.length ? ("Total tracked spend " + money(ps.reduce(function(s,p){return s+p.price;},0)) + " · total price drops spotted " + money(saved) + "." + (state.alerts.gift ? " Gift Mode hides gift items." : "")) : (state.alerts.gift ? "Gift Mode hides gift items." : "");
+}
+function renderWishlist(){
+  var box = $("wishList");
+  if(!state.wishlist.length){ box.innerHTML = '<div class="empty"><strong>Your wishlist is empty</strong>Add an item with a target price — BuyLoop will tell you how close you are and whether a big sale is coming up.</div>'; return; }
+  box.innerHTML = state.wishlist.map(function(w){
+    var pctTo = w.now>0 ? Math.max(0,(w.now-w.target)/w.now*100) : 0;
+    var hit = w.now <= w.target;
+    var nextSale = SALES.filter(function(s){ return daysBetween(todayISO(), s.date)>=0; })[0];
+    return '<article class="item"><div class="item-head"><div class="grow"><h3>'+esc(w.name)+'</h3><div class="small">'+esc(w.store)+'</div>'
+      + '<div style="margin-top:8px">'+(hit ? '<span class="chip drop">Target reached — buy now</span>' : '<span class="chip warn">'+pctTo.toFixed(0)+'% above your target</span>')+'</div></div>'
+      + '<div style="text-align:right"><div class="small">Now</div><strong class="mono">'+money(w.now)+'</strong><div class="small">Target</div><strong class="mono">'+money(w.target)+'</strong></div></div>'
+      + '<p class="small" style="margin:10px 0 0">'+(hit ? "This is at or below the price you wanted." : ("Best time to buy: " + (nextSale ? esc(nextSale.name)+" on "+fmtDate(nextSale.date)+(nextSale.approx?" (approx.)":"")+" ("+saleCountdown(nextSale.date).toLowerCase()+") — waiting could save you more." : "watch for the next big sale.")))+'</p>'
+      + '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:flex-end"><div style="flex:1;min-width:150px"><label class="f" for="wp-'+w.id+'">Update current price</label><input id="wp-'+w.id+'" type="number" min="0" step="0.01" placeholder="'+w.now.toFixed(2)+'"></div>'
+      + '<button class="btn sm" data-wact="upd" data-id="'+w.id+'">Update</button><button class="btn sm danger" data-wact="del" data-id="'+w.id+'">Remove</button></div></article>';
+  }).join("");
+}
+function renderGifts(){
+  var total = state.gifts.reduce(function(s,g){ return s+g.balance; },0);
+  $("walletTotal").textContent = state.gifts.length ? "Total balance: " + money(total) : "";
+  var box = $("giftList");
+  if(!state.gifts.length){ box.innerHTML = '<div class="empty"><strong>No gift cards yet</strong>Add one above so its balance and expiry never get forgotten.</div>'; return; }
+  box.innerHTML = state.gifts.map(function(g){
+    var gd = g.exp ? daysBetween(todayISO(), g.exp) : null;
+    var chip = g.exp ? (gd<0 ? '<span class="chip bad">Expired '+fmtDate(g.exp)+'</span>' : (gd<=14 ? '<span class="chip warn">Expires in '+gd+' days</span>' : '<span class="chip">Expires '+fmtDate(g.exp)+'</span>')) : '<span class="chip">No expiry set</span>';
+    return '<article class="item"><div class="item-head"><div class="grow"><h3>'+esc(g.name)+'</h3><div class="small">'+(g.code?esc(g.code):'')+'</div><div style="margin-top:8px">'+chip+'</div></div><strong class="mono" style="font-size:1.2rem">'+money(g.balance)+'</strong></div>'
+      + '<div class="rowbtns"><button class="btn sm" data-gact="spend10" data-id="'+g.id+'">Spent '+money(10)+'</button><button class="btn sm danger" data-gact="del" data-id="'+g.id+'">Remove</button></div></article>';
+  }).join("");
+}
+function renderBudget(ps){
+  ps = ps || state.purchases;
+  var now = todayISO().slice(0,7);
+  var monthSpent = ps.filter(function(p){ return p.date.slice(0,7)===now; }).reduce(function(s,p){ return s+p.price; },0);
+  var b = state.profile.budget||0;
+  if(!b){ $("budgetText").textContent = "Set a monthly budget to track this month's spending."; $("budgetBar").style.width="0%"; $("budgetNums").textContent = "Spent this month: " + money(monthSpent); return; }
+  var pct = Math.min(100, monthSpent/b*100);
+  $("budgetBar").style.width = pct+"%"; $("budgetBar").className = pct>=100 ? "low" : (pct>=80 ? "mid" : "");
+  $("budgetText").textContent = pct>=100 ? "You've hit your monthly budget." : (pct>=80 ? "Careful — you're close to your monthly budget." : "You're within your monthly budget.");
+  $("budgetNums").textContent = money(monthSpent) + " of " + money(b) + " · " + Math.round(pct) + "%";
+}
+
+/* ---------- Actions ---------- */
+function findP(id){ return state.purchases.find(function(p){ return p.id===id; }); }
+document.addEventListener("click", function(e){
+  var b = e.target.closest("[data-act],[data-wact],[data-gact]"); if(!b) return;
+  var id = +b.dataset.id;
+  if(b.dataset.act){
+    var p = findP(id); if(!p) return; var act = b.dataset.act;
+    if(act==="return"){ p.returned = true; toast("Marked as returned"); }
+    if(act==="unreturn"){ p.returned = false; toast("Return undone"); }
+    if(act==="pin"){ p.pinned = !p.pinned; }
+    if(act==="snooze3"||act==="snooze7"){ var n = act==="snooze3"?3:7; var base = isSnoozed(p) ? p.snoozeUntil : todayISO(); p.snoozeUntil = addDays(base, n); toast("Return alerts snoozed for " + n + " days"); }
+    if(act==="unsnooze"){ p.snoozeUntil = ""; toast("Snooze cleared"); }
+    if(act==="rmreceipt"){ p.receipt = ""; p.receiptName = ""; toast("Receipt removed"); }
+    if(act==="logprice"){ var inp = $("lp-"+id); var v = parseFloat(inp && inp.value); if(!(v>=0)){ toast("Enter a price first"); return; } p.current = v; p.history.push({date: todayISO(), price: v}); toast(v < p.price ? ("Price logged — you could save " + money(p.price - v)) : "Price logged"); }
+    if(act==="claim"){ var s = STORES[p.store]||STORES.Other; var msg = s.claim.replace("this item", '"' + p.name + '" bought on ' + fmtDate(p.date) + ' for ' + money(p.price)) + (dropOf(p)>0 ? " The current price is " + money(p.current) + ", a difference of " + money(dropOf(p)) + "." : ""); copyText(msg); }
+    if(act==="delask"){ b.parentElement.innerHTML = '<span class="small" style="font-weight:700">Delete this item? </span><button class="btn sm danger" data-act="del" data-id="'+id+'">Yes, delete</button> <button class="btn sm" data-act="delno" data-id="'+id+'">Keep</button>'; return; }
+    if(act==="del"){ state.purchases = state.purchases.filter(function(x){ return x.id!==id; }); toast("Purchase deleted"); }
+    if(act==="delno"){ render(); return; }
+    render(); return;
+  }
+  if(b.dataset.wact){
+    var w = state.wishlist.find(function(x){ return x.id===id; }); if(!w) return;
+    if(b.dataset.wact==="del"){ state.wishlist = state.wishlist.filter(function(x){ return x.id!==id; }); toast("Removed from wishlist"); }
+    if(b.dataset.wact==="upd"){ var wi = $("wp-"+id); var wv = parseFloat(wi && wi.value); if(!(wv>=0)){ toast("Enter a price first"); return; } w.now = wv; toast(wv<=w.target ? "Target reached — time to buy!" : "Price updated"); }
+    render(); return;
+  }
+  if(b.dataset.gact){
+    var g = state.gifts.find(function(x){ return x.id===id; }); if(!g) return;
+    if(b.dataset.gact==="del"){ state.gifts = state.gifts.filter(function(x){ return x.id!==id; }); toast("Gift card removed"); }
+    if(b.dataset.gact==="spend10"){ g.balance = Math.max(0, g.balance-10); toast("Balance updated"); }
+    render(); return;
+  }
+});
+/* ---------- Claim message / clipboard ---------- */
+function copyText(txt){
+  function done(){ toast("Claim message copied — paste it to the store"); }
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(done, function(){ fallback(); }); } else fallback();
+  function fallback(){ var ta=document.createElement("textarea"); ta.value=txt; document.body.appendChild(ta); ta.select(); try{ document.execCommand("copy"); done(); }catch(e){ toast("Copy failed — your browser blocked it"); } document.body.removeChild(ta); }
+}
+
+/* ---------- Forms ---------- */
+function fillStores(sel){ sel.innerHTML = Object.keys(STORES).map(function(k){ return '<option>'+k+'</option>'; }).join(""); }
+fillStores($("fStore")); fillStores($("wStore"));
+function storeHint(){ var s = STORES[$("fStore").value]; $("storeHint").textContent = s ? (s.days + "-day return window · " + s.adjust) : ""; }
+$("fStore").addEventListener("change", storeHint); storeHint();
+$("fDate").value = todayISO();
+
+$("addForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var raw = { name: $("fName").value.trim(), store: $("fStore").value, price: $("fPrice").value,
+    current: $("fPrice").value, date: $("fDate").value || todayISO(), cat: $("fCat").value,
+    warranty: $("fWarranty").value, notes: $("fNotes").value.trim(), pinned:false, returned:false, receipt:"",
+    history: [{date: $("fDate").value || todayISO(), price: $("fPrice").value}] };
+  if(!raw.name) return;
+  var p = normalizePurchase(raw); p.id = state.seq++;
+  state.purchases.unshift(p);
+  e.target.reset(); $("fDate").value = todayISO(); $("fWarranty").value = 12; storeHint();
+  toast("Now tracking " + p.name); render();
+});
+$("wishForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var wname = $("wName").value.trim(); if(!wname){ toast("Enter an item name"); return; }
+  var w = normalizeWishlist({ name: wname, store: $("wStore").value, now: $("wNow").value, target: $("wTarget").value });
+  w.id = state.seq++; state.wishlist.unshift(w);
+  e.target.reset(); toast("Added to wishlist"); render();
+});
+$("giftForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var gname = $("gName").value.trim(); if(!gname){ toast("Enter a card name"); return; }
+  var g = normalizeGift({ name: gname, balance: $("gBal").value, exp: $("gExp").value, code: $("gCode").value.trim() });
+  g.id = state.seq++; state.gifts.unshift(g);
+  e.target.reset(); toast("Gift card added"); render();
+});
+$("searchBox").addEventListener("input", renderPurchases);
+$("sortSel").addEventListener("change", renderPurchases);
+
+$("profileForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  state.profile = normalizeProfile({
+    name: $("pName").value, email: $("pEmail").value, region: $("pRegion").value, currency: $("pCurrency").value,
+    budget: $("pBudget").value, goal: $("pGoal").value, avatar: $("pAvatar").value, bio: $("pBio").value, dropPct: $("pDropPct").value
+  });
+  toast("Profile saved"); goPage("home");
+});
+function bindToggle(id, key){ $(id).addEventListener("click", function(){ state.alerts[key] = !state.alerts[key]; $(id).setAttribute("aria-pressed", String(state.alerts[key])); render(); }); }
+bindToggle("tgReturn","returns"); bindToggle("tgPrice","price"); bindToggle("tgWarranty","warranty"); bindToggle("tgGift","gift");
+
+/* ---------- Backup / report ---------- */
+function download(name, content, type){
+  var blob = new Blob([content], {type: type}); var url = URL.createObjectURL(blob);
+  var a = document.createElement("a"); a.href = url; a.download = name; document.body.appendChild(a); a.click();
+  setTimeout(function(){ URL.revokeObjectURL(url); a.remove(); }, 400);
+}
+function doExport(){
+  var data = { version: 1, exportedAt: todayISO(), profile: state.profile, alerts: state.alerts, purchases: state.purchases, wishlist: state.wishlist, gifts: state.gifts };
+  download("buyloop-backup-" + todayISO() + ".json", JSON.stringify(data, null, 2), "application/json");
+  markBackup();
+  renderStorage();
+  toast("Backup downloaded — keep it somewhere safe");
+}
+$("btnExport").addEventListener("click", doExport);
+$("btnBackupNow").addEventListener("click", doExport);
+var pendingImport = null;
+$("importFile").addEventListener("change", function(){
+  var f = this.files[0]; if(!f) return;
+  pendingImport = null;
+  $("importConfirm").style.display = "none";
+  if(f.size > 10*1024*1024){ this.value = ""; toast("That backup is too large (max 10 MB)"); return; }
+  var r = new FileReader();
+  r.onload = function(){
+    var d;
+    try{ d = JSON.parse(r.result); }
+    catch(e){ toast("That file could not be read as a BuyLoop backup"); return; }
+    var s = normalizeState(d);
+    if(!s){ toast("That file is not a valid BuyLoop backup"); return; }
+    pendingImport = s;
+    var summary = s.purchases.length + " purchase" + (s.purchases.length === 1 ? "" : "s") + ", "
+      + s.wishlist.length + " wishlist item" + (s.wishlist.length === 1 ? "" : "s") + ", "
+      + s.gifts.length + " gift card" + (s.gifts.length === 1 ? "" : "s");
+    if(isISODate(d.exportedAt)) summary += " · exported " + fmtDate(d.exportedAt);
+    $("importSummary").textContent = summary + ". Your current data will be replaced.";
+    $("importConfirm").style.display = "block";
+  };
+  r.onerror = function(){ toast("Could not read that file"); };
+  r.readAsText(f); this.value = "";
+});
+$("btnImportConfirm").addEventListener("click", function(){
+  if(!pendingImport) return;
+  state = pendingImport;
+  pendingImport = null;
+  $("importConfirm").style.display = "none";
+  syncProfileForm();
+  render();
+  toast("Backup imported");
+});
+$("btnImportCancel").addEventListener("click", function(){
+  pendingImport = null;
+  $("importConfirm").style.display = "none";
+  toast("Import cancelled");
+});
+$("btnClearReceipts").addEventListener("click", function(){
+  if(this.dataset.confirm !== "1"){
+    this.dataset.confirm = "1";
+    this.textContent = "Click again to remove photos";
+    var btn = this;
+    setTimeout(function(){ btn.dataset.confirm = ""; btn.textContent = "Remove all receipt photos"; }, 4000);
+    return;
+  }
+  this.dataset.confirm = "";
+  this.textContent = "Remove all receipt photos";
+  var n = 0;
+  state.purchases.forEach(function(p){ if(p.receipt){ p.receipt = ""; p.receiptName = ""; n++; } });
+  if(n){ toast(n + " receipt photo" + (n === 1 ? "" : "s") + " removed"); render(); }
+  else toast("No receipt photos to remove");
+});
+$("bannerWalletBtn").addEventListener("click", function(){ goPage("wallet"); });
+$("btnReset").addEventListener("click", function(){
+  if(this.dataset.confirm !== "1"){
+    this.dataset.confirm = "1";
+    this.textContent = "Click again to confirm";
+    var btn = this;
+    setTimeout(function(){ btn.dataset.confirm = ""; btn.textContent = "Delete all data"; }, 4000);
+    return;
+  }
+  try{ localStorage.removeItem(STORAGE_KEY); localStorage.removeItem(LAST_BACKUP_KEY); }catch(e){}
+  this.dataset.confirm = "";
+  this.textContent = "Delete all data";
+  pendingImport = null;
+  $("importConfirm").style.display = "none";
+  state = defaultState();
+  saveWarned = false;
+  syncProfileForm();
+  goPage("home");
+  toast("All saved data deleted");
+});
+$("btnReport").addEventListener("click", function(){
+  var spent = state.purchases.reduce(function(s,p){ return s+p.price; },0);
+  var drops = state.purchases.reduce(function(s,p){ return s+dropOf(p); },0);
+  var rows = state.purchases.map(function(p){ return "<tr><td>"+esc(p.name)+"</td><td>"+esc(p.store)+"</td><td>"+fmtDate(p.date)+"</td><td>"+money(p.price)+"</td><td>"+money(p.current)+"</td><td>"+money(dropOf(p))+"</td><td>"+(p.returned?"Returned":fmtDate(retDeadline(p)))+"</td></tr>"; }).join("");
+  var html = "<!doctype html><html><head><meta charset='utf-8'><title>BuyLoop Savings Report</title><style>body{font-family:Arial,sans-serif;margin:32px;color:#12211a}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccc;padding:7px;text-align:left}h1{color:#0b3d2e}</style></head><body>"
+    + "<h1>BuyLoop Savings Report</h1><p>Generated " + fmtDate(todayISO()) + (state.profile.name ? " for " + esc(state.profile.name) : "") + "</p>"
+    + "<p><strong>Total spent:</strong> " + money(spent) + " &nbsp; <strong>Price drops spotted:</strong> " + money(drops) + " &nbsp; <strong>Items tracked:</strong> " + state.purchases.length + "</p>"
+    + "<table><tr><th>Item</th><th>Store</th><th>Bought</th><th>Paid</th><th>Now</th><th>Drop</th><th>Return by</th></tr>" + rows + "</table>"
+    + "<p>Tip: print this page or save it as a PDF from your browser for your records.</p></body></html>";
+  download("buyloop-savings-report.html", html, "text/html");
+  toast("Report downloaded — open it and print / save as PDF");
+});
+function syncProfileForm(){
+  $("pName").value = state.profile.name||""; $("pEmail").value = state.profile.email||""; $("pRegion").value = state.profile.region||"US";
+  $("pCurrency").value = state.profile.currency||"USD"; $("pBudget").value = state.profile.budget||""; $("pGoal").value = state.profile.goal||"";
+  $("pAvatar").value = state.profile.avatar||""; $("pBio").value = state.profile.bio||""; $("pDropPct").value = state.profile.dropPct == null ? 10 : state.profile.dropPct;
+  $("tgReturn").setAttribute("aria-pressed", String(state.alerts.returns)); $("tgPrice").setAttribute("aria-pressed", String(state.alerts.price));
+  $("tgWarranty").setAttribute("aria-pressed", String(state.alerts.warranty)); $("tgGift").setAttribute("aria-pressed", String(state.alerts.gift));
+}
+syncProfileForm();
+render();
+</script>
+</body>
+</html>
