@@ -4,11 +4,33 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<link rel="icon" href="data:," />
-<title>BuyLoop — Price Drop, Return &amp; Warranty Tracker</title>
-<meta name="description" content="BuyLoop tracks purchases, return deadlines, warranties, price drops, wishlists and gift cards. Free, private and saved in your browser." />
+<meta name="theme-color" content="#0b3d2e" />
+<title>BuyLoop — Free Price Drop, Return &amp; Warranty Tracker</title>
+<meta name="description" content="Track price drops, return deadlines, warranties and gift cards in one free, private purchase tracker. No signup — data stays in your browser." />
+<meta name="author" content="ZS Tech" />
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
+<link rel="canonical" href="https://buy.zstech.space/" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+<link rel="manifest" href="/site.webmanifest" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="BuyLoop" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:title" content="BuyLoop — Free Price Drop, Return &amp; Warranty Tracker" />
+<meta property="og:description" content="Track price drops, return deadlines, warranties and gift cards in one free, private purchase tracker. No signup — data stays in your browser." />
+<meta property="og:url" content="https://buy.zstech.space/" />
+<meta property="og:image" content="https://buy.zstech.space/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="BuyLoop — free price drop, return and warranty tracker" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="BuyLoop — Free Price Drop, Return &amp; Warranty Tracker" />
+<meta name="twitter:description" content="Track price drops, return deadlines, warranties and gift cards in one free, private purchase tracker." />
+<meta name="twitter:image" content="https://buy.zstech.space/og-image.png" />
 <style>
 :root{
   --bg:#f4f6f1; --surface:#ffffff; --surface2:#eef1ea; --ink:#12211a; --muted:#5c6b62;
@@ -18,7 +40,7 @@
 }
 @media (prefers-color-scheme: dark){
   :root{ --bg:#0e1512; --surface:#17211c; --surface2:#1e2a23; --ink:#eef4ef; --muted:#a7b8ad;
-  --line:#2a3a31; --green:#0f4a37; --green2:#17614a; --amber:#e0a63a; --amber-bg:#3a2f14; --red:#ff8a80; --red-bg:#3d1d1a; --good:#5fcf97; --good-bg:#143527;
+  --line:#2a3a31; --green:#0f4a37; --green2:#6fd3a3; --amber:#e0a63a; --amber-bg:#3a2f14; --red:#ff8a80; --red-bg:#3d1d1a; --good:#5fcf97; --good-bg:#143527;
   --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25); }
 }
 *{box-sizing:border-box}
@@ -48,6 +70,7 @@ h3{font-size:1.02rem;font-weight:700}
 .avatar{width:52px;height:52px;border-radius:50%;background:var(--lime);color:var(--lime-ink);display:grid;place-items:center;font-weight:800;font-size:1.2rem;flex:none}
 .hero h1{font-size:1.6rem;font-weight:800;letter-spacing:-.02em}
 .hero .sub{color:#cfe3d6;font-size:.92rem}
+.hero-eyebrow{font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--lime);margin-bottom:4px}
 .hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}
 .stat{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:var(--radius);padding:12px 14px}
 .stat .v{font-size:1.35rem;font-weight:800}
@@ -106,6 +129,19 @@ td{padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:top}
 .spark{display:block;margin-top:6px}
 .receipt-row{display:flex;gap:10px;align-items:flex-start;margin-top:8px}
 .receipt-thumb{width:64px;height:64px;object-fit:cover;border-radius:8px;border:1px solid var(--line);background:var(--surface2);flex:none}
+.text-link{font-weight:700;text-decoration:none}
+.text-link:hover{text-decoration:underline}
+.steps{margin:0;padding-left:22px}
+.steps li{margin:8px 0}
+.faq details{border-bottom:1px solid var(--line);padding:10px 0}
+.faq details:last-child{border-bottom:none}
+.faq summary{cursor:pointer;font-weight:700}
+.faq p{margin:8px 0 0}
+.site-footer{margin-top:40px;border-top:1px solid var(--line);background:var(--surface)}
+.site-footer-in{max-width:1120px;margin:0 auto;padding:22px 16px;display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between;align-items:flex-start}
+.site-footer nav{display:flex;gap:10px 16px;flex-wrap:wrap;font-size:.88rem}
+.site-footer a{color:var(--green2);font-weight:600;text-decoration:none}
+.site-footer a:hover{text-decoration:underline}
 .kpi-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .ana-bar{display:flex;align-items:center;gap:10px;margin:8px 0;font-size:.9rem}
 .ana-bar .nm{width:110px;flex:none;font-weight:600}
@@ -120,6 +156,44 @@ td{padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:top}
 }
 @media (prefers-reduced-motion: reduce){ *{transition:none!important;scroll-behavior:auto!important} }
 </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "BuyLoop",
+  "url": "https://buy.zstech.space/",
+  "description": "A free purchase tracker for price drops, return deadlines, warranties and gift cards.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript. Works in modern browsers.",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "featureList": [
+    "Price drop tracking and price adjustment reminders",
+    "Store-specific return deadline tracking",
+    "Warranty expiry alerts",
+    "Gift card and store credit tracking",
+    "Receipt photo storage",
+    "Local-only data with JSON backup and restore"
+  ],
+  "screenshot": "https://buy.zstech.space/og-image.png",
+  "publisher": { "@type": "Organization", "name": "ZS Tech", "url": "https://zstech.space/", "logo": { "@type": "ImageObject", "url": "https://buy.zstech.space/icon-512.png" } }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "Is BuyLoop free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. BuyLoop is free to use, with no account, subscription or trial. Every feature is included." } },
+    { "@type": "Question", "name": "Do I need to create an account?", "acceptedAnswer": { "@type": "Answer", "text": "No. BuyLoop runs in your browser and saves data locally. There is no signup and nothing is uploaded." } },
+    { "@type": "Question", "name": "Where is my purchase data stored?", "acceptedAnswer": { "@type": "Answer", "text": "In your browser's local storage. Export a JSON backup from Wallet to move data to another device or browser." } },
+    { "@type": "Question", "name": "Which stores does BuyLoop support?", "acceptedAnswer": { "@type": "Answer", "text": "Amazon, Walmart, Target, Best Buy, Costco, Apple, Nike, IKEA, Zara and a general Other option, each with its own return window and policy guidance." } },
+    { "@type": "Question", "name": "Does BuyLoop automatically claim refunds?", "acceptedAnswer": { "@type": "Answer", "text": "No. It tracks deadlines and price drops, scores each purchase and copies a claim message you can send to the store." } },
+    { "@type": "Question", "name": "Can I use BuyLoop on my phone?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The interface is responsive and works in modern mobile browsers. Your data stays on that device unless you import a backup." } }
+  ]
+}
+</script>
 </head>
 <body>
 
@@ -150,8 +224,9 @@ td{padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:top}
       <div class="hero-top">
         <div class="avatar" id="heroAvatar">G</div>
         <div>
-          <h1 id="heroGreeting">Welcome to BuyLoop</h1>
-          <div class="sub" id="heroSub">Track price drops, return deadlines and warranties — all in one place.</div>
+          <div class="hero-eyebrow" id="heroGreeting">Welcome to BuyLoop</div>
+          <h1>Track price drops, return deadlines &amp; warranties</h1>
+          <div class="sub" id="heroSub">Free purchase tracker for price drops, return windows, warranties and gift cards — private and saved in your browser.</div>
         </div>
       </div>
       <div class="hero-stats">
@@ -187,6 +262,63 @@ td{padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:top}
 
     <div class="section-head"><h2>Upcoming sales</h2><button class="btn sm" data-goto="wishlist">See full sale calendar</button></div>
     <div class="grid3" id="salesPreview"></div>
+
+    <div class="section-head"><h2>What BuyLoop tracks</h2><span class="small">One free dashboard for every purchase deadline</span></div>
+    <div class="grid2">
+      <div class="card">
+        <h3>Price drops &amp; adjustments</h3>
+        <p class="small">Log what you paid and the current price. BuyLoop shows the difference, calculates a Deal Score and reminds you when a store price-adjustment window is worth claiming.</p>
+        <a class="text-link" href="/price-drop-tracker/">Price drop tracker guide →</a>
+      </div>
+      <div class="card">
+        <h3>Return deadlines</h3>
+        <p class="small">Return windows differ by store and category. See the exact deadline, days left and a progress bar for Amazon, Walmart, Target, Best Buy, Costco, Apple, Nike, IKEA and Zara.</p>
+        <a class="text-link" href="/return-deadline-tracker/">Return deadline tracker guide →</a>
+      </div>
+      <div class="card">
+        <h3>Warranties</h3>
+        <p class="small">Add a warranty length in months and keep the receipt photo with the item. BuyLoop flags warranties ending within 30 days so repairs or claims are not forgotten.</p>
+        <a class="text-link" href="/warranty-tracker/">Warranty tracker guide →</a>
+      </div>
+      <div class="card">
+        <h3>Gift cards &amp; store credit</h3>
+        <p class="small">Track balances, expiry dates and the last four digits of each card. Gift Mode hides gift prices in lists so a surprise stays a surprise.</p>
+        <a class="text-link" href="/gift-card-tracker/">Gift card tracker guide →</a>
+      </div>
+    </div>
+
+    <div class="section-head"><h2>How BuyLoop works</h2></div>
+    <div class="card">
+      <ol class="steps">
+        <li><strong>Log a purchase.</strong> Add the item, store, price paid, purchase date and warranty length. The return deadline is calculated from the store's window.</li>
+        <li><strong>Update the price.</strong> When you spot a lower price, log it. BuyLoop records the price history and shows how much you could get back.</li>
+        <li><strong>Act before the deadline.</strong> The Action Center surfaces closing returns, price drops worth claiming and warranties ending soon. Copy a ready-to-send claim message or mark the item returned.</li>
+      </ol>
+      <p class="small" style="margin-bottom:0">No account, no subscription and nothing uploaded. <a class="text-link" href="/">Open the free tracker</a>.</p>
+    </div>
+
+    <div class="section-head"><h2>Free, private, no signup</h2></div>
+    <div class="card">
+      <p style="margin-top:0">BuyLoop is a browser-based purchase tracker. Your purchases, wishlist, gift cards and profile are saved in this browser's local storage, not on a server. Export a JSON backup from Wallet to move everything to another browser or device, and import it when you need it.</p>
+      <p class="small" style="margin-bottom:0">Check the <a class="text-link" href="/store-price-adjustment-policies/">store price adjustment and return policy guide</a> for typical windows before you claim.</p>
+    </div>
+
+    <div class="section-head"><h2>Frequently asked questions</h2></div>
+    <div class="card faq">
+      <details><summary>Is BuyLoop free?</summary><p>Yes. BuyLoop is free to use, with no account, subscription or trial. Every feature is included.</p></details>
+      <details><summary>Do I need to create an account?</summary><p>No. BuyLoop runs in your browser and saves data locally. There is no signup and nothing is uploaded.</p></details>
+      <details><summary>Where is my purchase data stored?</summary><p>In your browser's local storage. Export a JSON backup from Wallet to move data to another device or browser.</p></details>
+      <details><summary>Which stores does BuyLoop support?</summary><p>Amazon, Walmart, Target, Best Buy, Costco, Apple, Nike, IKEA, Zara and a general Other option, each with its own return window and policy guidance.</p></details>
+      <details><summary>Does BuyLoop automatically claim refunds?</summary><p>No. It tracks deadlines and price drops, scores each purchase and copies a claim message you can send to the store.</p></details>
+      <details><summary>Can I use BuyLoop on my phone?</summary><p>Yes. The interface is responsive and works in modern mobile browsers. Your data stays on that device unless you import a backup.</p></details>
+    </div>
+
+    <div class="section-head"><h2>Related guides</h2></div>
+    <div class="grid3">
+      <div class="card"><h3><a class="text-link" href="/price-drop-tracker/">Price drop tracker</a></h3><p class="small">How to spot a drop and claim a price adjustment before the window closes.</p></div>
+      <div class="card"><h3><a class="text-link" href="/warranty-tracker/">Warranty tracker</a></h3><p class="small">Keep receipts and expiry dates together so a repair is never out of warranty.</p></div>
+      <div class="card"><h3><a class="text-link" href="/gift-card-tracker/">Gift card tracker</a></h3><p class="small">Track balances and expiry dates for gift cards and store credit.</p></div>
+    </div>
   </section>
 
   <!-- ============ PURCHASES ============ -->
@@ -348,6 +480,22 @@ td{padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:top}
   </section>
 
 </main>
+<footer class="site-footer">
+  <div class="site-footer-in">
+    <div>
+      <strong>BuyLoop</strong>
+      <div class="small">Free price-drop, return and warranty tracker. Data stays in your browser.</div>
+    </div>
+    <nav aria-label="Guides">
+      <a href="/price-drop-tracker/">Price drops</a>
+      <a href="/return-deadline-tracker/">Returns</a>
+      <a href="/warranty-tracker/">Warranties</a>
+      <a href="/gift-card-tracker/">Gift cards</a>
+      <a href="/store-price-adjustment-policies/">Store policies</a>
+    </nav>
+    <div class="small">© 2026 BuyLoop · <a href="https://zstech.space/">ZS Tech</a></div>
+  </div>
+</footer>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -717,7 +865,7 @@ function render(){
   $("stNext").textContent = upcoming.length ? upcoming[0].p.name.slice(0,14) + " · " + upcoming[0].dl + "d" : "—";
   $("heroGreeting").textContent = state.profile.name ? ("Hi, " + state.profile.name.split(" ")[0] + " 👋") : "Welcome to BuyLoop";
   $("heroAvatar").textContent = (state.profile.avatar || state.profile.name || "B").charAt(0).toUpperCase();
-  $("heroSub").textContent = potential>0 ? ("You have " + money(potential) + " in price drops waiting to be claimed.") : "Track price drops, return deadlines and warranties — all in one place.";
+  $("heroSub").textContent = potential>0 ? ("You have " + money(potential) + " in price drops waiting to be claimed.") : "Free purchase tracker for price drops, return windows, warranties and gift cards — no signup, saved in your browser.";
   renderGoal(spent, potential); renderActions(upcoming); renderLeaderboard(); renderSalesPreview();
   renderPurchases(); renderAnalytics(visible); renderWishlist(); renderSales(); renderGifts(); renderBudget(visible); renderPolicies();
   save(); renderStorage(); updateStorageBanner();

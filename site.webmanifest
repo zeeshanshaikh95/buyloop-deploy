@@ -1,0 +1,15 @@
+{
+  "name": "BuyLoop — Price Drop, Return & Warranty Tracker",
+  "short_name": "BuyLoop",
+  "description": "Free purchase tracker for price drops, return deadlines, warranties and gift cards. Private, no signup.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f4f6f1",
+  "theme_color": "#0b3d2e",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}
