@@ -2,55 +2,55 @@
 
 Static, single-page **price-drop, return-deadline and warranty tracker**.
 
-**Live target:** https://buy.zstech.space
+**Live at:** https://buy.zstech.space  
+**Status:** GitHub Pages enabled from `main` / root; custom domain configured.
+DNS record still needs to be added in Spaceship (see below).
+
+## DNS record (Spaceship)
+
+In Spaceship → **zstech.space** → **DNS / Advanced DNS**, add:
+
+| Type | Host | Value | TTL |
+|---|---|---|---|
+| `CNAME` | `buy` | `zeeshanshaikh95.github.io` | 3600 (or default) |
+
+- Use `buy` (or `buy.zstech.space`) as the host, depending on Spaceship's form.
+- Remove any existing `A`/`AAAA`/`CNAME` record for `buy`.
+- Do not proxy this record (DNS-only).
+- After DNS resolves, enable **Enforce HTTPS** in GitHub → Settings → Pages.
 
 ## Files
 
 | File | Purpose |
 |---|---|
 | `index.html` | The entire app — HTML, CSS and JS in one file |
-| `Dockerfile` | Nginx image for Spaceship Hyperlift / any container host |
-| `nginx.conf.template` | Listens on `$APPLICATION_PORT` (default 8080) and serves `index.html` |
-| `.dockerignore` | Keeps the container image small |
-| `CNAME` | `buy.zstech.space` (used automatically by GitHub Pages) |
+| `CNAME` | `buy.zstech.space` (GitHub Pages custom domain) |
 | `.nojekyll` | Tells GitHub Pages to serve the files as-is |
+| `Dockerfile` | Nginx image for Spaceship Hyperlift (alternative) |
+| `nginx.conf.template` | Listens on `$APPLICATION_PORT` (default 8080) |
+| `.dockerignore` | Keeps the container image small |
 
-No build step; one optional environment variable (`APPLICATION_PORT`).
+No build step. GitHub Pages serves `index.html` directly.
 
-## Deploy on Spaceship Hyperlift (GitHub)
+## GitHub Pages
 
-1. In Spaceship, open **Hyperlift** and connect your GitHub account.
-2. Select the **`zeeshanshaikh95/buyloop-deploy`** repository, branch **`main`**.
-3. Dockerfile path: **`/Dockerfile`**.
-4. Deploy. The container listens on **`APPLICATION_PORT`**, default **8080**.
-   If you change it, set the same port under Hyperlift → Environment variables.
-5. Add the custom domain **`buy.zstech.space`** in Hyperlift and apply the
-   DNS target Spaceship shows. Spaceship manages SSL.
-6. If Spaceship shows a `.hyperlift.io` URL, open it to confirm the app loads.
+Already configured:
 
-Local container check (optional):
+1. Build source: `main` branch, `/` (root).
+2. Custom domain: `buy.zstech.space` (from `CNAME`).
+3. Add the DNS record above.
+4. Once GitHub issues the certificate, turn on **Enforce HTTPS**.
 
-```sh
-docker build -t buyloop-deploy .
-docker run --rm -p 8080:8080 buyloop-deploy
-# open http://localhost:8080
-```
+## Spaceship Hyperlift (alternative)
 
-## Deploy on Spaceship Web Hosting (cPanel)
+1. Hyperlift → connect GitHub → select `zeeshanshaikh95/buyloop-deploy`, branch `main`.
+2. Dockerfile path: `/Dockerfile`.
+3. Deploy; the container listens on `APPLICATION_PORT` (default 8080).
+4. Add `buy.zstech.space` as the custom domain and use the DNS target Spaceship shows.
 
-1. Download the repo (or clone it).
-2. Open **cPanel → File Manager** for the domain.
-3. Upload **`index.html`** to the domain's document root
-   (Spaceship's guide says the domain's folder, not always `public_html`).
-4. Visit `https://buy.zstech.space`; enable the free SSL if needed.
+## Spaceship Web Hosting / cPanel (alternative)
 
-## GitHub Pages alternative
-
-1. Repo **Settings → Pages**.
-2. Source: **Deploy from a branch** → `main` → `/ (root)`.
-3. Custom domain should prefill as `buy.zstech.space` from `CNAME`.
-4. In Spaceship DNS, add `CNAME  buy  →  zeeshanshaikh95.github.io`.
-5. Enable **Enforce HTTPS**.
+Upload `index.html` to the domain's document root and enable SSL.
 
 ## Notes
 
