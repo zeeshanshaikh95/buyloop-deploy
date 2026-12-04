@@ -9,27 +9,38 @@ Static, single-page **price-drop, return-deadline and warranty tracker**.
 | File | Purpose |
 |---|---|
 | `index.html` | The entire app — HTML, CSS and JS in one file |
+| `Dockerfile` | Nginx image for Spaceship Hyperlift / any container host |
+| `nginx.conf.template` | Listens on `$PORT` (default 80) and serves `index.html` |
+| `.dockerignore` | Keeps the container image small |
 | `CNAME` | `buy.zstech.space` (used automatically by GitHub Pages) |
 | `.nojekyll` | Tells GitHub Pages to serve the files as-is |
 
-No build step, no server, no environment variables. Publish the repo root.
+No build step, no environment variables.
 
-## Deploy on Spaceship
+## Deploy on Spaceship Hyperlift (GitHub)
 
-1. Connect this GitHub repository in Spaceship Hosting.
-2. Framework preset: **Other / Static**.
-3. Build command: leave empty.
-4. Publish / output directory: `/` (repo root).
-5. Add the DNS record Spaceship gives you — normally
-   `CNAME  buy  →  <target-from-spaceship>`.
-6. Enable HTTPS once DNS resolves.
+1. In Spaceship, open **Hyperlift** and connect your GitHub account.
+2. Select the **`zeeshanshaikh95/buyloop-deploy`** repository, branch **`main`**.
+3. Dockerfile path: **`/Dockerfile`**.
+4. Deploy. The container listens on `$PORT` (defaults to `80`).
+5. Add the custom domain **`buy.zstech.space`** in Hyperlift and apply the
+   DNS target Spaceship shows. Spaceship manages SSL.
+6. If Spaceship shows a `.hyperlift.io` URL, open it to confirm the app loads.
+
+## Deploy on Spaceship Web Hosting (cPanel)
+
+1. Download the repo (or clone it).
+2. Open **cPanel → File Manager** for the domain.
+3. Upload **`index.html`** to the domain's document root
+   (Spaceship's guide says the domain's folder, not always `public_html`).
+4. Visit `https://buy.zstech.space`; enable the free SSL if needed.
 
 ## GitHub Pages alternative
 
 1. Repo **Settings → Pages**.
 2. Source: **Deploy from a branch** → `main` → `/ (root)`.
 3. Custom domain should prefill as `buy.zstech.space` from `CNAME`.
-4. In DNS, add `CNAME  buy  →  zeeshanshaikh95.github.io`.
+4. In Spaceship DNS, add `CNAME  buy  →  zeeshanshaikh95.github.io`.
 5. Enable **Enforce HTTPS**.
 
 ## Notes
