@@ -1,8 +1,6 @@
 .git
 .github
 README.md
-Dockerfile
 .dockerignore
-nginx.conf.template
 CNAME
 .nojekyll
