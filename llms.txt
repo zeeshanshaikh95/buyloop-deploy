@@ -1,0 +1,36 @@
+# BuyLoop
+
+> BuyLoop is a free purchase tracker for price drops, return deadlines, warranties and gift cards. Track what you bought, never miss a return window or warranty, and keep it all private - no signup.
+
+- Website: https://buy.zstech.space/
+- Publisher: ZS Tech (https://zstech.space/)
+- Price: free
+- Last updated: 11 December 2026
+
+## What it is
+
+BuyLoop helps you keep track of purchases after you buy: watch for price drops and claim the difference during store price-adjustment windows, track return deadlines, warranties and gift card balances/expiry - all in one place.
+
+## Quick answers
+
+**Is BuyLoop free?**
+Yes - it is a free purchase tracker with no signup.
+
+**What does it track?**
+Price drops, return deadlines, warranties, gift cards and purchase records.
+
+**Is my purchase data private?**
+BuyLoop is positioned as a private tracker with no signup; see the site for details.
+
+## Tools
+
+- Price drop tracker: https://buy.zstech.space/price-drop-tracker/
+- Return deadline tracker: https://buy.zstech.space/return-deadline-tracker/
+- Warranty tracker: https://buy.zstech.space/warranty-tracker/
+- Gift card tracker: https://buy.zstech.space/gift-card-tracker/
+- Store price-adjustment policies: https://buy.zstech.space/store-price-adjustment-policies/
+
+## Links
+
+- Website: https://buy.zstech.space/
+- ZS Tech: https://zstech.space/
